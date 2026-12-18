@@ -142,7 +142,7 @@ func TestSepolia(t *testing.T) {
 	}
 
 	// Connect to sepolia.
-	conn, err := ethclient.Dial("https://sepolia.infura.io/v3/831a5442dc2e4536a9f8dee4ea1707a6")
+	conn, err := ethclient.Dial("https://ethereum-sepolia-rpc.publicnode.com")
 	require.Nil(t, err, "failed to connect to sepolia")
 
 	json, err := os.ReadFile("Tester.json")
