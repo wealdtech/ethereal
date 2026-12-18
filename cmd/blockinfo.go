@@ -253,14 +253,17 @@ func outputAmsterdamText(_ context.Context, block *spec.AmsterdamBlock) (string,
 	outputTimestamp(builder, block.Timestamp)
 	outputBaseFee(builder, block.BaseFeePerGas)
 	outputGas(builder, block.GasUsed, block.GasLimit)
+
 	if verbose {
 		outputCoinbase(builder, block.Miner)
 		outputExtraData(builder, block.ExtraData)
+
 		if block.Difficulty != 0 {
 			outputDifficulty(builder, block.Difficulty)
 			outputTotalDifficulty(builder, block.TotalDifficulty)
 		}
 	}
+
 	outputParentBeaconBlockRoot(builder, block.ParentBeaconBlockRoot)
 	outputTransactions(builder, block.Transactions, verbose)
 	outputWithdrawals(builder, block.Withdrawals, verbose)
