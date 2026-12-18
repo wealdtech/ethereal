@@ -39,7 +39,7 @@ docker pull wealdtech/ethereal
 go install github.com/wealdtech/ethereal/v2@latest
 ```
 
-Note that `ethereal` requires at least version 1.13 of go to operate.  The version of go can be found with `go version`.
+Note that `ethereal` requires at least version 1.25 of go to operate.  The version of go can be found with `go version`.
 
 The docker image can be built locally with:
 
