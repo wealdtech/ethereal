@@ -101,6 +101,9 @@ func outputBlockInfoJSON(_ context.Context, block *spec.Block) string {
 	case spec.ForkPrague:
 		res, err = json.Marshal(block.Prague)
 		cli.ErrCheck(err, quiet, "failed to generate prague block info")
+	case spec.ForkAmsterdam:
+		res, err = json.Marshal(block.Amsterdam)
+		cli.ErrCheck(err, quiet, "failed to generate amsterdam block info")
 	default:
 		res = []byte(fmt.Sprintf("Unhandled block fork %v", block.Fork))
 	}
@@ -128,6 +131,9 @@ func outputBlockInfoText(ctx context.Context, block *spec.Block) string {
 	case spec.ForkPrague:
 		res, err = outputPragueText(ctx, block.Prague)
 		cli.ErrCheck(err, quiet, "failed to generate prague block info")
+	case spec.ForkAmsterdam:
+		res, err = outputAmsterdamText(ctx, block.Amsterdam)
+		cli.ErrCheck(err, quiet, "failed to generate amsterdam block info")
 	default:
 		res = fmt.Sprintf("Unhandled block fork %v", block.Fork)
 	}
@@ -219,6 +225,28 @@ func outputCancunText(_ context.Context, block *spec.CancunBlock) (string, error
 }
 
 func outputPragueText(_ context.Context, block *spec.PragueBlock) (string, error) {
+	builder := new(strings.Builder)
+	outputNumber(builder, block.Number)
+	outputHash(builder, block.Hash)
+	outputTimestamp(builder, block.Timestamp)
+	outputBaseFee(builder, block.BaseFeePerGas)
+	outputGas(builder, block.GasUsed, block.GasLimit)
+	if verbose {
+		outputCoinbase(builder, block.Miner)
+		outputExtraData(builder, block.ExtraData)
+		if block.Difficulty != 0 {
+			outputDifficulty(builder, block.Difficulty)
+			outputTotalDifficulty(builder, block.TotalDifficulty)
+		}
+	}
+	outputParentBeaconBlockRoot(builder, block.ParentBeaconBlockRoot)
+	outputTransactions(builder, block.Transactions, verbose)
+	outputWithdrawals(builder, block.Withdrawals, verbose)
+
+	return builder.String(), nil
+}
+
+func outputAmsterdamText(_ context.Context, block *spec.AmsterdamBlock) (string, error) {
 	builder := new(strings.Builder)
 	outputNumber(builder, block.Number)
 	outputHash(builder, block.Hash)
